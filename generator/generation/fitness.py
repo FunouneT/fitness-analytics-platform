@@ -5,6 +5,7 @@ from generator.generation.metrics import FitnessProfile, HeartRateSampler, Readi
     StepsSampler, WorkoutSampler
 from generator.models import FitnessReading, User
 
+# Определяет по сгенерированным метрикам, спит пользователь или нет
 class _IsSleeping:
     def __init__(self, profile: FitnessProfile) -> None:
         self._profile = profile
@@ -16,16 +17,18 @@ class _IsSleeping:
              ) -> bool:
         return steps == 0 and ctx.hr <= self._profile.resting_hr
 
+# Генератор метрик
 class FitnessReadingGenerator:
     def __init__(
         self,
         user: User,
         profile: FitnessProfile,
         rng: random.Random,
+        started_at: datetime,
     ) -> None:
         self._user = user
         self._rng = rng
-        self._hr = HeartRateSampler(profile)
+        self._hr = HeartRateSampler(profile, started_at)
         self._workout_id = WorkoutSampler(profile)
         self._calories = CaloriesSampler(profile)
         self._steps = StepsSampler(profile)

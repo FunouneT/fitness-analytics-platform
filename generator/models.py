@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 
+# Справочник fact_reading из стар схемы
 @dataclass(frozen=True, slots=True)
 class FitnessReading:
     user_id: int
@@ -11,6 +12,7 @@ class FitnessReading:
     steps: int
     sleeping: bool
 
+# Справочник dim_user из стар схемы
 @dataclass(frozen=True, slots=True)
 class User:
     user_id: int
